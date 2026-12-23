@@ -1,0 +1,6 @@
+{
+  "name": "Mr. Bean Laundry Pare",
+  "description": "Website landing page usaha rumahan Mr. Bean Laundry Pare dengan daftar harga otomatis dari Google Sheets, info layanan tanpa antar jemput, estimasi cuaca, dan cek status laundry tanpa nota.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f6fbff;
+  --color-blush: #eaf6fe;
+  --color-blush-strong: #d6eefc;
+  --color-hairline: #cce6f6;
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-ink-muted: #475569;
+  --color-berry: #0369a1;
+  --color-berry-dark: #075985;
+  --color-berry-soft: #00aeef;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Smooth, centered, compositor-only animations */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bubble-rise {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes drum-spin-centered {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes water-slosh {
+  0%,
+  100% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes water-slosh-alt {
+  0%,
+  100% {
+    transform: translateX(8px);
+  }
+  50% {
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes cloth-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-float-slow {
+  animation: float-gentle 4.8s ease-in-out infinite;
+}
+
+.anim-bubble-a {
+  animation: bubble-rise 4.2s ease-in-out infinite;
+}
+
+.anim-bubble-b {
+  animation: bubble-rise 5.4s ease-in-out 0.9s infinite;
+}
+
+.anim-bubble-c {
+  animation: bubble-rise 4.8s ease-in-out 1.7s infinite;
+}
+
+/* Exact SVG drum center coordinate so rotation never wobbles */
+.anim-drum-spin {
+  transform-box: view-box;
+  transform-origin: 228px 272px;
+  animation: drum-spin-centered 9s linear infinite;
+}
+
+.anim-water-a {
+  animation: water-slosh 3.6s ease-in-out infinite;
+}
+
+.anim-water-b {
+  animation: water-slosh-alt 4.4s ease-in-out infinite;
+}
+
+.anim-sway-shirt {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: cloth-sway 4.4s ease-in-out infinite;
+}
+
+.anim-sway-shirt-b {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: cloth-sway 5.2s ease-in-out 0.9s infinite;
+}
+
+.anim-drift-cloud {
+  animation: cloud-drift 7.5s ease-in-out infinite;
+}
+
+.anim-rise-in {
+  animation: rise-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Crisp blue/white diagonal ticket edge inspired by voucher reference */
+.ticket-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #bae6fd,
+    #bae6fd 8px,
+    #ffffff 8px,
+    #ffffff 16px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anim-float-slow,
+  .anim-bubble-a,
+  .anim-bubble-b,
+  .anim-bubble-c,
+  .anim-drum-spin,
+  .anim-water-a,
+  .anim-water-b,
+  .anim-sway-shirt,
+  .anim-sway-shirt-b,
+  .anim-drift-cloud,
+  .anim-rise-in {
+    animation: none !important;
+  }
+}

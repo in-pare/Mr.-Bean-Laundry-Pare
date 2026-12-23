@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vkeys-deep.github.io/Mr.-Bean-Laundry/sitemap.xml
