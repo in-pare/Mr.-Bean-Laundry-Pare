@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vkeys-deep.github.io/Mr.-Bean-Laundry/sitemap.xml
+Sitemap: https://in-pare.github.io/Mr.-Bean-Laundry-Pare/sitemap.xml
