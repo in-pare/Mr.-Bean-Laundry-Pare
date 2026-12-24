@@ -27,83 +27,92 @@ interface LocationSectionProps {
   info: LaundryInfo;
 }
 
-const LANDMARKS = [
+interface LandmarkItem {
+  place: string;
+  distance: string;
+  icon: typeof Landmark;
+  tag?: 'Sejalan' | 'Satu arah';
+}
+
+interface LandmarkGroup {
+  title: string;
+  range: string;
+  icon: typeof Landmark;
+  items: LandmarkItem[];
+}
+
+const LANDMARK_GROUPS: LandmarkGroup[] = [
   {
-    distance: 'Dekat sekali',
-    place: 'Perempatan & Masjid Al-Jihad Singgahan',
+    title: 'Dekat sekali',
+    range: '100 – 300 m',
     icon: Landmark,
+    items: [
+      { place: 'Perempatan & Masjid Al-Jihad Singgahan', distance: 'Dekat', icon: Landmark },
+      { place: 'HEC 1', distance: '±134 m', icon: GraduationCap, tag: 'Sejalan' },
+      { place: 'Intense Center', distance: '±232 m', icon: GraduationCap, tag: 'Sejalan' },
+      { place: 'Garlint', distance: '±290 m', icon: GraduationCap },
+    ],
   },
   {
-    distance: '±290 m',
-    place: 'Garlint',
-    icon: GraduationCap,
+    title: 'Dekat area',
+    range: '300 – 500 m',
+    icon: Navigation,
+    items: [
+      { place: 'Kopiholic Kampung Inggris', distance: '±350 m', icon: Coffee },
+      { place: 'Kursus Bahasa Arab Markaz', distance: '±370 m', icon: BookOpen },
+      { place: 'BEC (Basic English Course)', distance: '±380 m', icon: GraduationCap },
+      { place: 'HEC 2', distance: '±385 m', icon: GraduationCap },
+      { place: 'Jago Bahasa', distance: '±395 m', icon: GraduationCap, tag: 'Sejalan' },
+      { place: 'LC Office', distance: '±400 m', icon: GraduationCap, tag: 'Sejalan' },
+      { place: 'Flip Education', distance: '±484 m', icon: GraduationCap },
+    ],
   },
   {
-    distance: '±350 m',
-    place: 'Kopiholic Kampung Inggris',
-    icon: Coffee,
-  },
-  {
-    distance: '±370 m',
-    place: 'Kursus Bahasa Arab Markaz',
-    icon: BookOpen,
-  },
-  {
-    distance: '±380 m',
-    place: 'BEC (Basic English Course)',
-    icon: GraduationCap,
-  },
-  {
-    distance: '±484 m',
-    place: 'Flip Education',
-    icon: GraduationCap,
-  },
-  {
-    distance: '±678 m',
-    place: 'Mr. Bob',
-    icon: GraduationCap,
-  },
-  {
-    distance: '±680 m',
-    place: 'FEE Center (sejalan)',
+    title: 'Jarak menengah',
+    range: '500 m – 1 km',
     icon: Building2,
+    items: [
+      { place: 'Mr. Bob', distance: '±678 m', icon: GraduationCap },
+      { place: 'FEE Center', distance: '±680 m', icon: Building2, tag: 'Sejalan' },
+      { place: 'Kursus Bahasa Arab Markaz Arabiyah', distance: '±900 m', icon: BookOpen },
+      { place: 'Tugu Garuda', distance: '±900 m', icon: Landmark },
+      { place: 'RSUD Pare', distance: '±900 m', icon: Cross },
+      { place: 'Kampung Arab Al-Azhar Pare', distance: '±1 km', icon: BookOpen },
+    ],
   },
   {
-    distance: 'Dekat area',
-    place: 'LC Office, HEC 1, HEC 2, Jago Bahasa & Intense Center',
-    icon: GraduationCap,
+    title: 'Radius luar',
+    range: '1 – 1,5 km',
+    icon: Navigation,
+    items: [
+      { place: 'Masjid Jami Imam Baidhowi', distance: '±1,14 km', icon: Landmark, tag: 'Satu arah' },
+      { place: 'Pusat Kampung Inggris (Sungai Dam)', distance: '±1,5 km', icon: MapPin },
+    ],
   },
   {
-    distance: '±900 m',
-    place: 'Kursus Bahasa Arab Markaz Arabiyah',
-    icon: BookOpen,
-  },
-  {
-    distance: '±900 m',
-    place: 'Tugu Garuda & RSUD Pare',
-    icon: Cross,
-  },
-  {
-    distance: '±1 km',
-    place: 'Kampung Arab Al-Azhar Pare',
-    icon: BookOpen,
-  },
-  {
-    distance: '±1,14 km',
-    place: 'Masjid Jami Imam Baidhowi',
-    icon: Landmark,
-  },
-  {
-    distance: '±1,5–1,8 km',
-    place: 'Pusat Kampung Inggris, Taman Kilisuci & Lap. Tulungrejo',
+    title: 'Area luar',
+    range: '1,5 – 2 km',
     icon: Trees,
+    items: [
+      { place: 'Taman Kilisuci', distance: '±1,75 km', icon: Trees },
+      { place: 'Brilliant Kampung Inggris', distance: '±1,78 km', icon: GraduationCap },
+      { place: 'Lapangan Tulungrejo', distance: '±1,8 km', icon: Trees },
+      { place: 'Stadion Pare', distance: '±2 km', icon: Trophy },
+    ],
   },
   {
-    distance: '±2–3,5 km',
-    place: 'Stadion (±2 km) & kawasan Tamrin Pare (±3,5 km)',
-    icon: Trophy,
+    title: 'Lebih jauh',
+    range: '> 2 km',
+    icon: MapPin,
+    items: [
+      { place: 'Alun-Alun Tamrin Pare', distance: '±3,5 km', icon: MapPin },
+    ],
   },
 ];
+
+const ENTRANCE_GUIDE_PHOTO = import.meta.env.DEV
+  ? '/assets/aistudio/36_Jl._Veteran_-_Google_Maps_page-0002_1dc116d0.jpg'
+  : './assets/aistudio/36_Jl._Veteran_-_Google_Maps_page-0002_1dc116d0.jpg';
 
 // Subtle decorative barcode pattern matching the ticket reference style
 const BARCODE_WIDTHS = [2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 2, 3, 1, 2, 1];
@@ -383,28 +392,89 @@ export function LocationSection({ info }: LocationSectionProps) {
             </button>
 
             {landmarksOpen && (
-              <div className="px-4 pb-4 sm:px-6 sm:pb-5 pt-3 border-t border-[#CCE6F6] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                {LANDMARKS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.place}
-                      className="rounded-xl bg-[#FFFFFF] border border-[#CCE6F6] p-3 flex items-start gap-2.5"
-                    >
-                      <span className="w-8 h-8 rounded-lg bg-[#EAF6FE] text-[#0369A1] flex items-center justify-center shrink-0 mt-0.5">
-                        <Icon className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-bold text-[#0369A1] tabular-nums leading-none">
-                          {item.distance}
-                        </p>
-                        <p className="mt-1 text-xs sm:text-sm text-[#334155] leading-snug">
-                          {item.place}
-                        </p>
+              <div className="px-4 pb-4 sm:px-6 sm:pb-5 pt-3.5 border-t border-[#CCE6F6] space-y-4">
+                {/* Visual Entrance Guide: Jl. Veteran -> Jl. Langkat */}
+                <figure className="rounded-2xl bg-[#FFFFFF] border border-[#CCE6F6] overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+                  <div className="md:col-span-7 aspect-[16/10] overflow-hidden bg-[#EAF6FE]">
+                    <img
+                      src={ENTRANCE_GUIDE_PHOTO}
+                      alt="Belokan dari Jl. Veteran ke kiri (barat) menuju Jl. Langkat dengan patokan papan LC Office"
+                      loading="lazy"
+                      className="w-full h-full object-cover scale-[1.07]"
+                    />
+                  </div>
+                  <figcaption className="md:col-span-5 p-4 sm:p-5 space-y-1.5">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-widest text-[#0369A1]">
+                      Akses masuk dari Jl. Veteran
+                    </p>
+                    <p className="font-display text-base sm:text-lg font-bold text-[#0F172A] leading-snug">
+                      Belok kiri (barat) ke Jl. Langkat
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                      Dari arah <strong className="text-[#0F172A]">Tugu Garuda</strong>,
+                      masuk ke kiri tepat di patokan papan{' '}
+                      <strong className="text-[#0F172A]">LC Office (masuk 350 m)</strong>{' '}
+                      menuju Jl. Langkat No.4.
+                    </p>
+                  </figcaption>
+                </figure>
+
+                {/* Individual Landmarks Grouped by Distance Band */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
+                  {LANDMARK_GROUPS.map((group) => {
+                    const GroupIcon = group.icon;
+                    return (
+                      <div
+                        key={group.range}
+                        className="rounded-xl bg-[#FFFFFF] border border-[#CCE6F6] p-3.5 sm:p-4 flex flex-col gap-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EAF6FE]">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="w-7 h-7 rounded-lg bg-[#EAF6FE] text-[#0369A1] flex items-center justify-center shrink-0">
+                              <GroupIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                            </span>
+                            <h3 className="font-display text-sm font-bold text-[#0F172A] truncate">
+                              {group.title}
+                            </h3>
+                          </div>
+                          <span className="font-mono text-[11px] font-medium text-[#0369A1] tabular-nums shrink-0">
+                            {group.range}
+                          </span>
+                        </div>
+
+                        <ul className="space-y-2">
+                          {group.items.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <li
+                                key={item.place}
+                                className="flex items-start justify-between gap-2.5 text-xs sm:text-[13px]"
+                              >
+                                <span className="flex items-start gap-2 min-w-0 text-[#334155]">
+                                  <Icon
+                                    className="w-3.5 h-3.5 text-[#0369A1] shrink-0 mt-0.5"
+                                    aria-hidden="true"
+                                  />
+                                  <span className="leading-snug flex flex-wrap items-center gap-1.5">
+                                    <span>{item.place}</span>
+                                    {item.tag && (
+                                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#EAF6FE] border border-[#9BD4F5] text-[#0369A1] text-[10px] font-semibold leading-none whitespace-nowrap">
+                                        {item.tag}
+                                      </span>
+                                    )}
+                                  </span>
+                                </span>
+                                <span className="font-semibold text-[#0369A1] tabular-nums whitespace-nowrap shrink-0 text-[11px] sm:text-xs">
+                                  {item.distance}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>

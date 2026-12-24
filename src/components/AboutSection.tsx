@@ -52,7 +52,7 @@ const CLIENT_SEGMENTS = [
   },
   {
     title: 'Warga sekitar',
-    hint: 'Singgahan, Pelem, Tegalsari, Tegal Arum & Tegowangi',
+    hint: 'Singgahan, Pelem, Tegalsari, Tegalarum, Tegowangi & Centong',
     icon: Home,
   },
 ];
