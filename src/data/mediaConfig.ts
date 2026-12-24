@@ -16,8 +16,14 @@ export const DEFAULT_MEDIA_CONFIG: LaundryMedia = {
   fotoDepanUrl: import.meta.env.DEV
     ? '/assets/aistudio/image_bcf6651e.png'
     : './assets/aistudio/image_bcf6651e.png',
-  fotoHasilUrl: '',
+  fotoHasilUrl: import.meta.env.DEV
+    ? '/assets/aistudio/IMG_20261224_151201_8ffcd56a.jpg'
+    : './assets/aistudio/IMG_20261224_151201_8ffcd56a.jpg',
   fotoAreaUrl: import.meta.env.DEV
     ? '/assets/aistudio/IMG_20261224_081325_a4556c6d.jpg'
     : './assets/aistudio/IMG_20261224_081325_a4556c6d.jpg',
 };
+
+export const READY_PACK_PHOTO_URL = import.meta.env.DEV
+  ? '/assets/aistudio/IMG_20261224_151319_c907d9b5.jpg'
+  : './assets/aistudio/IMG_20261224_151319_c907d9b5.jpg';

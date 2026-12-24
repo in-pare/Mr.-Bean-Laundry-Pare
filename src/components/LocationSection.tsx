@@ -22,6 +22,7 @@ import type { LaundryInfo } from '../types/laundry';
 import { buildWhatsAppUrl } from '../data/defaultData';
 import { LogoSlot, PhotoSlot } from './MediaSlot';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { READY_PACK_PHOTO_URL } from '../data/mediaConfig';
 
 interface LocationSectionProps {
   info: LaundryInfo;
@@ -487,7 +488,7 @@ export function LocationSection({ info }: LocationSectionProps) {
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
               <PhotoSlot
                 src={info.fotoDepanUrl}
                 alt={`Foto tampak depan ${info.namaUsaha} di Jl. Langkat No.4, Singgahan, Pare`}
@@ -504,9 +505,15 @@ export function LocationSection({ info }: LocationSectionProps) {
               />
               <PhotoSlot
                 src={info.fotoHasilUrl}
-                alt="Foto hasil cucian terlipat rapi"
-                label="Hasil cucian rapi"
-                hint="Bersih, wangi & terlipat rapi"
+                alt="Foto hasil cucian bersih dan terlipat rapi Mr. Bean Laundry Pare"
+                label="Hasil lipatan rapi"
+                hint="Bersih, wangi & siap masuk lemari"
+              />
+              <PhotoSlot
+                src={READY_PACK_PHOTO_URL}
+                alt="Foto cucian selesai terbungkus plastik rapi dan diberi label nama pelanggan"
+                label="Siap ambil & berlabel nama"
+                hint="Terbungkus rapi, tidak tertukar"
               />
             </div>
           </div>
