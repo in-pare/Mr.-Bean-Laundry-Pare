@@ -30,7 +30,7 @@ const FAQ_ITEMS: FaqItem[] = [
     icon: Scale,
     question: 'Berapa harga laundry kiloan dan apakah ada minimal berat?',
     answer:
-      'Cuci & Setrika Lengkap Rp5.000/kg dan Cuci Kering Rp4.000/kg (khusus pakaian), dengan tambahan dalaman Rp1.000 per 3 pcs serta selimut/sprei minimal Rp8.000 per lembar. Cucian di bawah 1 kg tetap bisa dilayani selama tidak terlalu sedikit, dan untuk pencucian terpisah 1 mesin khusus per pelanggan berlaku minimal 4 kg.',
+      'Cuci & Setrika Lengkap Rp5.000/kg, Cuci Kering Rp4.000/kg, dan Setrika Saja Rp3.500/kg (khusus pakaian, termasuk sarung bantal, kaus kaki, dan perlengkapan sholat). Tambahan dalaman Rp1.000 per 3 pcs serta selimut/sprei minimal Rp8.000 per lembar. Cucian di bawah 1 kg tetap bisa dilayani selama tidak terlalu sedikit, dan untuk pencucian terpisah 1 mesin khusus per pelanggan berlaku minimal 4 kg.',
   },
   {
     icon: CloudSun,

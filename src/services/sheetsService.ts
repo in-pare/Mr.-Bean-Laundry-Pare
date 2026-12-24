@@ -47,6 +47,41 @@ function normalizeServices(raw: unknown): LaundryService[] {
   return cleaned.length > 0 ? cleaned : DEFAULT_LAUNDRY_DATA.services;
 }
 
+/**
+ * Ubah tautan Google Drive (file/d/..., open?id=..., uc?id=...) menjadi tautan gambar
+ * langsung agar bisa tampil di tag <img>, dan perbaiki path relatif di GitHub Pages.
+ */
+export function normalizeImageUrl(raw: string): string {
+  const url = raw.trim();
+  if (!url) return '';
+
+  // Google Drive: https://drive.google.com/file/d/FILE_ID/view?...
+  const fileMatch = url.match(/drive\.google\.com\/(?:file\/)?d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch?.[1]) {
+    return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w1200`;
+  }
+
+  // Google Drive: open?id=... / uc?id=... / uc?export=view&id=...
+  if (url.includes('drive.google.com')) {
+    try {
+      const parsed = new URL(url);
+      const id = parsed.searchParams.get('id');
+      if (id) {
+        return `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+      }
+    } catch {
+      return url;
+    }
+  }
+
+  // Pada build produksi (GitHub Pages subpath), ubah "/images/..." menjadi "./images/..."
+  if (!import.meta.env.DEV && url.startsWith('/') && !url.startsWith('//')) {
+    return `.${url}`;
+  }
+
+  return url;
+}
+
 function normalizeInfo(raw: unknown): LaundryInfo {
   const base = DEFAULT_LAUNDRY_DATA.info;
   if (!raw || typeof raw !== 'object') return base;
@@ -54,6 +89,13 @@ function normalizeInfo(raw: unknown): LaundryInfo {
   const pick = (key: keyof LaundryInfo): string => {
     const val = obj[key];
     return typeof val === 'string' && val.trim().length > 0 ? val.trim() : base[key];
+  };
+  const pickImage = (key: 'logoUrl' | 'fotoDepanUrl' | 'fotoHasilUrl' | 'fotoAreaUrl'): string => {
+    const rawVal = obj[key];
+    if (typeof rawVal === 'string' && rawVal.trim().length > 0) {
+      return normalizeImageUrl(rawVal);
+    }
+    return normalizeImageUrl(base[key]);
   };
   return {
     namaUsaha: pick('namaUsaha'),
@@ -70,10 +112,10 @@ function normalizeInfo(raw: unknown): LaundryInfo {
     estimasiHariIni: pick('estimasiHariIni'),
     pengumuman:
       typeof obj.pengumuman === 'string' ? obj.pengumuman.trim() : base.pengumuman,
-    logoUrl: pick('logoUrl'),
-    fotoDepanUrl: pick('fotoDepanUrl'),
-    fotoHasilUrl: pick('fotoHasilUrl'),
-    fotoAreaUrl: pick('fotoAreaUrl'),
+    logoUrl: pickImage('logoUrl'),
+    fotoDepanUrl: pickImage('fotoDepanUrl'),
+    fotoHasilUrl: pickImage('fotoHasilUrl'),
+    fotoAreaUrl: pickImage('fotoAreaUrl'),
   };
 }
 

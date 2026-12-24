@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import {
+  BookOpen,
   Building2,
   Check,
   ChevronDown,
   Clock,
+  Coffee,
   Copy,
   Cross,
   ExternalLink,
   GraduationCap,
   Landmark,
   MapPin,
-  MessageCircle,
   Navigation,
   Phone,
   QrCode,
@@ -20,6 +21,7 @@ import {
 import type { LaundryInfo } from '../types/laundry';
 import { buildWhatsAppUrl } from '../data/defaultData';
 import { LogoSlot, PhotoSlot } from './MediaSlot';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface LocationSectionProps {
   info: LaundryInfo;
@@ -32,19 +34,64 @@ const LANDMARKS = [
     icon: Landmark,
   },
   {
+    distance: '±290 m',
+    place: 'Garlint',
+    icon: GraduationCap,
+  },
+  {
+    distance: '±350 m',
+    place: 'Kopiholic Kampung Inggris',
+    icon: Coffee,
+  },
+  {
+    distance: '±370 m',
+    place: 'Kursus Bahasa Arab Markaz',
+    icon: BookOpen,
+  },
+  {
     distance: '±380 m',
     place: 'BEC (Basic English Course)',
     icon: GraduationCap,
   },
   {
+    distance: '±484 m',
+    place: 'Flip Education',
+    icon: GraduationCap,
+  },
+  {
+    distance: '±678 m',
+    place: 'Mr. Bob',
+    icon: GraduationCap,
+  },
+  {
     distance: '±680 m',
-    place: 'FEE Center (sejalan), dekat LC & HEC 1',
+    place: 'FEE Center (sejalan)',
     icon: Building2,
+  },
+  {
+    distance: 'Dekat area',
+    place: 'LC Office, HEC 1, HEC 2, Jago Bahasa & Intense Center',
+    icon: GraduationCap,
+  },
+  {
+    distance: '±900 m',
+    place: 'Kursus Bahasa Arab Markaz Arabiyah',
+    icon: BookOpen,
   },
   {
     distance: '±900 m',
     place: 'Tugu Garuda & RSUD Pare',
     icon: Cross,
+  },
+  {
+    distance: '±1 km',
+    place: 'Kampung Arab Al-Azhar Pare',
+    icon: BookOpen,
+  },
+  {
+    distance: '±1,14 km',
+    place: 'Masjid Jami Imam Baidhowi',
+    icon: Landmark,
   },
   {
     distance: '±1,5–1,8 km',
@@ -255,19 +302,19 @@ export function LocationSection({ info }: LocationSectionProps) {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFFFFF] text-[#0369A1] text-xs sm:text-sm font-bold hover:bg-sky-50 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFFFFF] text-[#0369A1] text-xs sm:text-sm font-bold hover:bg-sky-50 transition-colors whitespace-nowrap"
                   >
-                    <MessageCircle
-                      className="w-4 h-4 shrink-0"
-                      aria-hidden="true"
-                    />
+                    <WhatsAppIcon className="w-[18px] h-[18px]" />
                     <span>Chat WA</span>
                   </a>
                   <a
                     href={`tel:${info.teleponDisplay.replace(/[^\d+]/g, '')}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#075985] text-white border border-white/25 text-xs sm:text-sm font-semibold hover:bg-[#0F172A] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#075985] text-white border border-white/25 text-xs sm:text-sm font-semibold hover:bg-[#0F172A] transition-colors whitespace-nowrap"
                   >
-                    <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <Phone
+                      className="w-[18px] h-[18px] shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>Telepon</span>
                   </a>
                 </div>
@@ -322,8 +369,8 @@ export function LocationSection({ info }: LocationSectionProps) {
                     Patokan arah &amp; jarak terdekat
                   </span>
                   <span className="block text-[11px] sm:text-xs text-[#475569]">
-                    Dekat Masjid Al-Jihad, BEC, FEE Center, Tugu Garuda &amp;
-                    RSUD Pare
+                    Dekat Garlint, Kopiholic, BEC, Flip, FEE Center, Markaz &amp;
+                    Masjid Jami Imam Baidhowi
                   </span>
                 </span>
               </span>
@@ -373,9 +420,17 @@ export function LocationSection({ info }: LocationSectionProps) {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <PhotoSlot
                 src={info.fotoDepanUrl}
-                alt={`Foto tampak depan ${info.namaUsaha}`}
-                label="Tampak depan rumah"
+                alt={`Foto tampak depan ${info.namaUsaha} di Jl. Langkat No.4, Singgahan, Pare`}
+                label="Tampak depan (Google Maps)"
                 hint="Jl. Langkat No.4, Singgahan"
+                objectPositionClass="object-right"
+              />
+              <PhotoSlot
+                src={info.fotoAreaUrl}
+                alt="Foto timbangan digital Mr. Bean Laundry Pare"
+                label="Timbangan digital"
+                hint="Timbang terbuka di lokasi"
+                objectPositionClass="object-bottom"
               />
               <PhotoSlot
                 src={info.fotoHasilUrl}
@@ -383,52 +438,148 @@ export function LocationSection({ info }: LocationSectionProps) {
                 label="Hasil cucian rapi"
                 hint="Bersih, wangi & terlipat rapi"
               />
-              <PhotoSlot
-                src={info.fotoAreaUrl}
-                alt="Foto area terima cucian dan timbangan"
-                label="Area terima & timbangan"
-                hint="Timbang terbuka di lokasi"
-              />
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-[#CCE6F6] bg-[#FFFFFF] py-6">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#475569]">
-          <div className="inline-flex items-center gap-2.5">
-            <LogoSlot
-              src={info.logoUrl}
-              alt={`Logo ${info.namaUsaha}`}
-              className="h-7 w-auto"
-            />
-            <div>
-              <span className="font-display font-bold text-[#0F172A]">
-                {info.namaUsaha}
-              </span>
-              <span aria-hidden="true" className="mx-1.5">
-                ·
-              </span>
-              <span>Sejak {info.tahunBerdiri}</span>
+      <footer className="border-t-2 border-[#CCE6F6] bg-[#F6FBFF] pt-10 pb-7 sm:pt-12 sm:pb-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+            {/* Brand Column */}
+            <div className="sm:col-span-2 lg:col-span-5">
+              <a
+                href="#beranda"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-3 group"
+              >
+                <span className="bg-[#FFFFFF] border border-[#CCE6F6] rounded-xl p-1.5 inline-flex items-center justify-center shrink-0">
+                  <LogoSlot
+                    src={info.logoUrl}
+                    alt={`Logo ${info.namaUsaha}`}
+                    className="h-9 w-auto"
+                  />
+                </span>
+                <div>
+                  <p className="font-display text-lg font-bold text-[#0F172A] leading-tight group-hover:text-[#0369A1] transition-colors">
+                    {info.namaUsaha}
+                  </p>
+                  <p className="text-xs font-medium text-[#0369A1]">
+                    Kampung Inggris Barat · Pare, Kediri
+                  </p>
+                </div>
+              </a>
+
+              <p className="mt-3.5 text-xs sm:text-sm text-[#475569] leading-relaxed max-w-sm">
+                Usaha rumahan keluarga independen sejak{' '}
+                <strong className="font-semibold text-[#0F172A]">
+                  22 Juli 2014
+                </strong>
+                . Bersih tuntas, wangi awet, lipatan rapi, dan jujur timbangan.
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0369A1] text-white text-xs font-semibold hover:bg-[#075985] transition-colors whitespace-nowrap"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Chat WA</span>
+                </a>
+                <a
+                  href={info.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFFFF] text-[#0F172A] border border-[#CCE6F6] text-xs font-semibold hover:border-[#0369A1]/50 transition-colors whitespace-nowrap"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#0369A1] shrink-0" aria-hidden="true" />
+                  <span>Buka Maps</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Navigation Column — tidy 2-column grid on mobile */}
+            <div className="lg:col-span-3">
+              <h3 className="font-mono text-[11px] font-medium uppercase tracking-widest text-[#0369A1] mb-3">
+                Navigasi
+              </h3>
+              <nav
+                aria-label="Navigasi footer"
+                className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2.5 text-sm text-[#334155]"
+              >
+                <a href="#harga" className="hover:text-[#0369A1] transition-colors py-0.5">
+                  Daftar harga
+                </a>
+                <a href="#info" className="hover:text-[#0369A1] transition-colors py-0.5">
+                  Alur &amp; aturan
+                </a>
+                <a href="#profil" className="hover:text-[#0369A1] transition-colors py-0.5">
+                  Profil &amp; pelanggan
+                </a>
+                <a href="#faq" className="hover:text-[#0369A1] transition-colors py-0.5">
+                  FAQ lengkap
+                </a>
+                <a href="#lokasi" className="hover:text-[#0369A1] transition-colors py-0.5">
+                  Lokasi &amp; peta
+                </a>
+              </nav>
+            </div>
+
+            {/* Contact & Hours Column */}
+            <div className="lg:col-span-4">
+              <h3 className="font-mono text-[11px] font-medium uppercase tracking-widest text-[#0369A1] mb-3">
+                Kontak &amp; jam buka
+              </h3>
+              <ul className="space-y-3 text-xs sm:text-sm text-[#334155]">
+                <li className="flex items-start gap-2.5">
+                  <MapPin
+                    className="w-4 h-4 text-[#0369A1] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span className="leading-snug">{info.alamat}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Clock
+                    className="w-4 h-4 text-[#0369A1] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold text-[#0F172A] tabular-nums">
+                      {info.jamBuka}
+                    </p>
+                    <p className="text-xs text-[#475569]">{info.hariBuka}</p>
+                  </div>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Phone
+                    className="w-4 h-4 text-[#0369A1] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#0F172A] hover:text-[#0369A1] transition-colors tabular-nums"
+                  >
+                    {info.teleponDisplay}
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-            <a href="#harga" className="hover:text-[#0369A1] transition-colors">
-              Harga
-            </a>
-            <a href="#info" className="hover:text-[#0369A1] transition-colors">
-              Alur
-            </a>
-            <a href="#profil" className="hover:text-[#0369A1] transition-colors">
-              Profil
-            </a>
-            <a href="#faq" className="hover:text-[#0369A1] transition-colors">
-              FAQ
-            </a>
-            <a href="#lokasi" className="hover:text-[#0369A1] transition-colors">
-              Lokasi
-            </a>
+          {/* Bottom Copyright Bar */}
+          <div className="mt-8 pt-5 border-t border-[#CCE6F6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#64748B]">
+            <p>
+              &copy; {new Date().getFullYear()} {info.namaUsaha}. Satu lokasi di
+              Pare, Kabupaten Kediri.
+            </p>
+            <p>Tunai &amp; QRIS · Bayar saat pengambilan</p>
           </div>
         </div>
       </footer>

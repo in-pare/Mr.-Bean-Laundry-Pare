@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ImagePlus, Store } from 'lucide-react';
+import { DEFAULT_MEDIA_CONFIG } from '../data/mediaConfig';
 
 interface PhotoSlotProps {
   src: string;
@@ -7,6 +8,7 @@ interface PhotoSlotProps {
   label: string;
   hint: string;
   aspectClass?: string;
+  objectPositionClass?: string;
 }
 
 export function PhotoSlot({
@@ -15,6 +17,7 @@ export function PhotoSlot({
   label,
   hint,
   aspectClass = 'aspect-[4/3]',
+  objectPositionClass = 'object-center',
 }: PhotoSlotProps) {
   const [failed, setFailed] = useState(false);
 
@@ -40,7 +43,7 @@ export function PhotoSlot({
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover ${objectPositionClass}`}
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-5 text-center">
@@ -77,21 +80,29 @@ export function LogoSlot({
   alt,
   className = 'h-10 w-auto',
 }: LogoSlotProps) {
-  const [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState<'primary' | 'fallback' | 'icon'>('primary');
 
   useEffect(() => {
-    setFailed(false);
+    setStage(src.trim() ? 'primary' : 'fallback');
   }, [src]);
 
-  const showImage = Boolean(src.trim()) && !failed;
+  const fallbackSrc = DEFAULT_MEDIA_CONFIG.logoUrl;
+  const activeSrc =
+    stage === 'primary' ? src.trim() : stage === 'fallback' ? fallbackSrc : '';
 
-  if (showImage) {
+  if (activeSrc) {
     return (
       <img
-        src={src}
+        src={activeSrc}
         alt={alt}
         referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
+        onError={() => {
+          if (stage === 'primary' && activeSrc !== fallbackSrc && fallbackSrc) {
+            setStage('fallback');
+          } else {
+            setStage('icon');
+          }
+        }}
         className={`${className} object-contain shrink-0`}
       />
     );

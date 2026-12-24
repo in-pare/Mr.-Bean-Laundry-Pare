@@ -34,7 +34,8 @@ export const DEFAULT_LAUNDRY_DATA: LaundryPayload = {
       harga: 5000,
       mulaiDari: false,
       satuan: 'kg',
-      catatan: 'Khusus pakaian. Tidak termasuk dalaman, selimut, dan sprei.',
+      catatan:
+        'Khusus pakaian (termasuk sarung bantal, kaus kaki & perlengkapan sholat). Tidak termasuk dalaman, selimut, dan sprei.',
       estimasi: 'Minimal 1 hari',
       tersedia: true,
     },
@@ -47,7 +48,8 @@ export const DEFAULT_LAUNDRY_DATA: LaundryPayload = {
       harga: 4000,
       mulaiDari: false,
       satuan: 'kg',
-      catatan: 'Khusus pakaian. Tidak termasuk dalaman, selimut, dan sprei.',
+      catatan:
+        'Khusus pakaian (termasuk sarung bantal, kaus kaki & perlengkapan sholat). Tidak termasuk dalaman, selimut, dan sprei.',
       estimasi: 'Minimal 1 hari',
       tersedia: true,
     },
@@ -57,10 +59,11 @@ export const DEFAULT_LAUNDRY_DATA: LaundryPayload = {
       kategori: 'Kiloan',
       deskripsi:
         'Hemat waktu di rumah — serahkan pakaian yang sudah dicuci kepada kami untuk disetrika licin, rapi, dan wangi.',
-      harga: null,
+      harga: 3500,
       mulaiDari: false,
       satuan: 'kg',
-      catatan: 'Khusus pakaian. Silakan hubungi WhatsApp untuk informasi tarif terkini.',
+      catatan:
+        'Khusus pakaian (termasuk sarung bantal, kaus kaki & perlengkapan sholat). Tidak termasuk dalaman, selimut, dan sprei.',
       estimasi: 'Sesuai antrean harian',
       tersedia: true,
     },

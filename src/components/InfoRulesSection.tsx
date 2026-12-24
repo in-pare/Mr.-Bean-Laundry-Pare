@@ -4,7 +4,6 @@ import {
   CloudRain,
   Droplets,
   MapPin,
-  MessageCircle,
   Shirt,
   Sparkles,
   Sun,
@@ -14,6 +13,7 @@ import {
 import type { LaundryInfo } from '../types/laundry';
 import { buildWhatsAppUrl } from '../data/defaultData';
 import { DropOffIllustration, WeatherLineIllustration } from './Illustrations';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface InfoRulesSectionProps {
   info: LaundryInfo;
@@ -201,7 +201,7 @@ export function InfoRulesSection({ info }: InfoRulesSectionProps) {
               rel="noopener noreferrer"
               className="mt-4 pt-3.5 border-t border-[#EAF6FE] inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0369A1] hover:text-[#075985] transition-colors"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>Cek antrean via WA</span>
             </a>
           </article>

@@ -39,7 +39,7 @@ function setupSheets() {
       5000,
       'TIDAK',
       'kg',
-      'Khusus pakaian. Tidak termasuk dalaman, selimut, dan sprei.',
+      'Khusus pakaian (termasuk sarung bantal, kaus kaki & perlengkapan sholat). Tidak termasuk dalaman, selimut, dan sprei.',
       'Minimal 1 hari',
       'YA'
     ]);
@@ -51,7 +51,7 @@ function setupSheets() {
       4000,
       'TIDAK',
       'kg',
-      'Khusus pakaian. Tidak termasuk dalaman, selimut, dan sprei.',
+      'Khusus pakaian (termasuk sarung bantal, kaus kaki & perlengkapan sholat). Tidak termasuk dalaman, selimut, dan sprei.',
       'Minimal 1 hari',
       'YA'
     ]);
@@ -60,10 +60,10 @@ function setupSheets() {
       'Setrika Saja',
       'Kiloan',
       'Hemat waktu di rumah — serahkan pakaian yang sudah dicuci kepada kami untuk disetrika licin, rapi, dan wangi.',
-      '',
+      3500,
       'TIDAK',
       'kg',
-      'Khusus pakaian. Silakan hubungi WhatsApp untuk informasi tarif terkini.',
+      'Khusus pakaian (termasuk sarung bantal, kaus kaki & perlengkapan sholat). Tidak termasuk dalaman, selimut, dan sprei.',
       'Sesuai antrean harian',
       'YA'
     ]);
@@ -111,7 +111,7 @@ function setupSheets() {
     infoSheet.appendRow(['infoAntarJemput', 'Saat ini kami fokus melayani pengantaran dan pengambilan langsung di lokasi. Dengan begitu, seluruh perhatian kami tertuju pada ketelitian proses cuci, jemur, hingga lipat agar hasilnya maksimal untuk Anda.', 'Penjelasan layanan di lokasi']);
     infoSheet.appendRow(['infoEstimasiCuaca', 'Pada cuaca cerah dan antrean normal, pengerjaan minimal 1 hari (umumnya selesai besok sore sekitar pukul 16.00 – malam). Karena pengeringan dilakukan secara alami di bawah sinar matahari dan kapasitas harian dijaga agar tetap rapi, estimasi saat musim hujan atau antrean penuh adalah 2–3 hari.', 'Penjelasan estimasi cuaca & kapasitas']);
     infoSheet.appendRow(['pengumuman', '', 'Opsional: isi jika ada info libur/antrean padat']);
-    infoSheet.appendRow(['logoUrl', '', 'Opsional: link gambar logo usaha']);
+    infoSheet.appendRow(['logoUrl', '', 'Opsional: link Drive/gambar logo (set akses: Siapa saja yang memiliki link)']);
     infoSheet.appendRow(['fotoDepanUrl', '', 'Opsional: link foto tampak depan rumah / plang (4:3)']);
     infoSheet.appendRow(['fotoHasilUrl', '', 'Opsional: link foto hasil lipatan / rak cucian (4:3)']);
     infoSheet.appendRow(['fotoAreaUrl', '', 'Opsional: link foto area terima / timbangan (4:3)']);

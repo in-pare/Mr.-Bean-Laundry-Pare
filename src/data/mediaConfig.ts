@@ -13,7 +13,11 @@ export const DEFAULT_MEDIA_CONFIG: LaundryMedia = {
   logoUrl: import.meta.env.DEV
     ? '/assets/aistudio/Logo_Mr.Bean_S2_6b4d400e.png'
     : './assets/aistudio/Logo_Mr.Bean_S2_6b4d400e.png',
-  fotoDepanUrl: '',
+  fotoDepanUrl: import.meta.env.DEV
+    ? '/assets/aistudio/image_bcf6651e.png'
+    : './assets/aistudio/image_bcf6651e.png',
   fotoHasilUrl: '',
-  fotoAreaUrl: '',
+  fotoAreaUrl: import.meta.env.DEV
+    ? '/assets/aistudio/IMG_20261224_081325_a4556c6d.jpg'
+    : './assets/aistudio/IMG_20261224_081325_a4556c6d.jpg',
 };

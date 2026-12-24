@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/defaultData';
 import { LogoSlot } from './MediaSlot';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeaderProps {
   waNumber: string;
@@ -73,7 +74,7 @@ export function Header({ waNumber, logoUrl, businessName }: HeaderProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 sm:px-4 h-9 sm:h-10 rounded-full bg-[#0369A1] text-white text-xs sm:text-sm font-semibold hover:bg-[#075985] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
           >
-            <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <WhatsAppIcon className="w-4 h-4" />
             <span className="hidden sm:inline">Chat WA</span>
             <span className="sm:hidden">WA</span>
           </a>

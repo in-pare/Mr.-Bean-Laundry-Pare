@@ -88,7 +88,9 @@ export function AboutSection({ info }: AboutSectionProps) {
                   </div>
                   <div className="min-w-0">
                     <p className="font-mono text-[11px] font-medium tracking-widest uppercase text-[#0369A1]">
-                      Est. {info.tahunBerdiri} · Pare, Kediri
+                      {info.tahunBerdiri === '2014'
+                        ? 'Est. 22 Juli 2014 · Pare, Kediri'
+                        : `Est. ${info.tahunBerdiri} · Pare, Kediri`}
                     </p>
                     <p className="mt-1 font-display text-3xl sm:text-5xl font-bold text-[#0F172A] tabular-nums leading-none">
                       {yearsServing}+ tahun

@@ -4,7 +4,6 @@ import {
   BedDouble,
   Calculator,
   Layers,
-  MessageCircle,
   Minus,
   PackagePlus,
   Plus,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { LaundryInfo, LaundryService } from '../types/laundry';
 import { buildWhatsAppUrl, formatRupiah } from '../data/defaultData';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 function getServiceIcon(service: LaundryService) {
   const key = `${service.id} ${service.nama}`.toLowerCase();
@@ -143,7 +143,7 @@ export function PriceSection({ services, info }: PriceSectionProps) {
             <strong className="font-bold text-[#0F172A]">
               Tarif kiloan khusus pakaian
             </strong>{' '}
-            — dalaman, selimut, dan sprei dihitung terpisah.
+            (termasuk sarung bantal, kaus kaki &amp; perlengkapan sholat) — dalaman, selimut, dan sprei dihitung terpisah.
           </p>
         </div>
 
@@ -448,7 +448,7 @@ export function PriceSection({ services, info }: PriceSectionProps) {
                   rel="noopener noreferrer"
                   className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0369A1] text-white text-sm font-semibold hover:bg-[#075985] active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
                 >
-                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <WhatsAppIcon className="w-[18px] h-[18px]" />
                   <span>Konfirmasi via WhatsApp</span>
                 </a>
               </div>

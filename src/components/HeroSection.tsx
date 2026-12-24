@@ -2,13 +2,13 @@ import {
   ArrowDown,
   Clock,
   CloudSun,
-  MessageCircle,
   Shirt,
   Store,
 } from 'lucide-react';
 import type { LaundryInfo } from '../types/laundry';
 import { buildWhatsAppUrl } from '../data/defaultData';
 import { HeroWashingIllustration } from './Illustrations';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeroSectionProps {
   info: LaundryInfo;
@@ -79,7 +79,7 @@ export function HeroSection({ info }: HeroSectionProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#0369A1] text-white text-sm sm:text-base font-semibold hover:bg-[#075985] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <WhatsAppIcon className="w-[18px] h-[18px]" />
                 <span>Tanya via WA</span>
               </a>
 
