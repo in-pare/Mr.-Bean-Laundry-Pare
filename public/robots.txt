@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://in-pare.github.io/Mr.-Bean-Laundry-Pare/sitemap.xml
+Sitemap: https://mrbeanlaundrypare.my.id/sitemap.xml

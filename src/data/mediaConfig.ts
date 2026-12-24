@@ -11,19 +11,19 @@ export interface LaundryMedia {
 
 export const DEFAULT_MEDIA_CONFIG: LaundryMedia = {
   logoUrl: import.meta.env.DEV
-    ? '/assets/aistudio/Logo_Mr.Bean_S2_6b4d400e.png'
-    : './assets/aistudio/Logo_Mr.Bean_S2_6b4d400e.png',
+    ? '/images/logo-mr-bean.png'
+    : './images/logo-mr-bean.png',
   fotoDepanUrl: import.meta.env.DEV
-    ? '/assets/aistudio/image_bcf6651e.png'
-    : './assets/aistudio/image_bcf6651e.png',
+    ? '/images/tampak-depan.jpg'
+    : './images/tampak-depan.jpg',
   fotoHasilUrl: import.meta.env.DEV
-    ? '/assets/aistudio/IMG_20261224_151201_8ffcd56a.jpg'
-    : './assets/aistudio/IMG_20261224_151201_8ffcd56a.jpg',
+    ? '/images/hasil-lipatan.jpg'
+    : './images/hasil-lipatan.jpg',
   fotoAreaUrl: import.meta.env.DEV
-    ? '/assets/aistudio/IMG_20261224_081325_a4556c6d.jpg'
-    : './assets/aistudio/IMG_20261224_081325_a4556c6d.jpg',
+    ? '/images/timbangan-digital.jpg'
+    : './images/timbangan-digital.jpg',
 };
 
 export const READY_PACK_PHOTO_URL = import.meta.env.DEV
-  ? '/assets/aistudio/IMG_20261224_151319_c907d9b5.jpg'
-  : './assets/aistudio/IMG_20261224_151319_c907d9b5.jpg';
+  ? '/images/siap-ambil.jpg'
+  : './images/siap-ambil.jpg';

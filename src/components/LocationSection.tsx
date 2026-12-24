@@ -112,8 +112,8 @@ const LANDMARK_GROUPS: LandmarkGroup[] = [
 ];
 
 const ENTRANCE_GUIDE_PHOTO = import.meta.env.DEV
-  ? '/assets/aistudio/36_Jl._Veteran_-_Google_Maps_page-0002_1dc116d0.jpg'
-  : './assets/aistudio/36_Jl._Veteran_-_Google_Maps_page-0002_1dc116d0.jpg';
+  ? '/images/akses-jl-veteran.jpg'
+  : './images/akses-jl-veteran.jpg';
 
 // Subtle decorative barcode pattern matching the ticket reference style
 const BARCODE_WIDTHS = [2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 2, 3, 1, 2, 1];
@@ -401,7 +401,7 @@ export function LocationSection({ info }: LocationSectionProps) {
                       src={ENTRANCE_GUIDE_PHOTO}
                       alt="Belokan dari Jl. Veteran ke kiri (barat) menuju Jl. Langkat dengan patokan papan LC Office"
                       loading="lazy"
-                      className="w-full h-full object-cover scale-[1.07]"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <figcaption className="md:col-span-5 p-4 sm:p-5 space-y-1.5">
