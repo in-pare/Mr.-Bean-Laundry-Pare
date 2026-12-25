@@ -1,18 +1,29 @@
 # Mr. Bean Laundry Pare
 
-> Laundry kiloan usaha rumahan keluarga di kawasan Kampung Inggris Barat, Pare, Kabupaten Kediri, Jawa Timur yang melayani sejak tahun 2014.
+> Laundry kiloan usaha rumahan keluarga di kawasan Kampung Inggris Barat, Pare, Kabupaten Kediri, Jawa Timur yang melayani sejak 22 Juli 2014.
+
+## Halaman & Tautan Resmi
+- [Beranda Mr. Bean Laundry Pare](https://mrbeanlaundrypare.my.id/): Informasi utama layanan, jam buka, dan ringkasan usaha.
+- [Daftar Harga & Kalkulator Biaya](https://mrbeanlaundrypare.my.id/#harga): Tarif cuci setrika Rp5.000/kg, cuci kering Rp4.000/kg, setrika saja Rp3.500/kg, tambahan dalaman, dan selimut/sprei.
+- [Alur Antar-Ambil & Ketentuan](https://mrbeanlaundrypare.my.id/#info): Panduan waktu antar terbaik, estimasi pengerjaan, dan ketentuan pencucian terpisah.
+- [Profil & Pelanggan Sejak 2014](https://mrbeanlaundrypare.my.id/#profil): Latar belakang usaha rumahan keluarga di Singgahan, Pelem, Pare.
+- [Pertanyaan Umum (FAQ)](https://mrbeanlaundrypare.my.id/#faq): Jawaban lengkap seputar layanan, harga, minimal berat, pembayaran, dan pengambilan.
+- [Lokasi, Peta & Patokan Arah](https://mrbeanlaundrypare.my.id/#lokasi): Alamat Jl. Langkat No.4, rute masuk dari Jl. Veteran, jarak ke patokan sekitar, dan galeri foto.
+- [WhatsApp 0852-5918-3242](https://wa.me/6285259183242): Kontak langsung untuk pertanyaan atau konfirmasi cucian.
+- [Google Maps Mr. Bean Laundry Pare](https://maps.app.goo.gl/PZeHP8cWTBZJrmVC7): Titik lokasi resmi dan navigasi rute.
+- [Sitemap XML](https://mrbeanlaundrypare.my.id/sitemap.xml): Peta indeks halaman resmi website.
 
 ## Ringkasan Usaha
 - **Nama usaha:** Mr. Bean Laundry Pare
 - **Berdiri sejak:** 22 Juli 2014 (usaha rumahan keluarga independen, satu lokasi di Pare, Kabupaten Kediri — tidak memiliki cabang di kota lain)
 - **Alamat:** Jl. Langkat No.4, Singgahan, Pelem, Kec. Pare, Kabupaten Kediri, Jawa Timur 64213
 - **Koordinat GPS:** -7.751916, 112.178512
-- **Google Maps:** https://maps.app.goo.gl/PZeHP8cWTBZJrmVC7
-- **WhatsApp / Telepon:** 0852-5918-3242 (https://wa.me/6285259183242)
+- **Google Maps:** [Buka lokasi di Google Maps](https://maps.app.goo.gl/PZeHP8cWTBZJrmVC7)
+- **WhatsApp / Telepon:** [0852-5918-3242](https://wa.me/6285259183242)
 - **Jam buka:** Setiap hari, 06.00 – 21.00 WIB (libur saat Hari Raya Idul Fitri & Idul Adha)
 - **Metode pembayaran:** Tunai & QRIS (pembayaran dilakukan saat pengambilan cucian)
 - **Keunggulan utama:** Bersih tuntas, wangi awet, lipatan rapi, dan jujur timbangan.
-- **Pelanggan utama:** Anak kos & pelajar Kampung Inggris Barat, pekerja mess, keluarga sibuk (guru/pekerja/warga) di Singgahan, Pelem, Tegalsari, Tegalarum, Tegowangi, Centong, dan Pare sekitarnya, serta kerja sama lembaga kursus/asrama.
+- **Pelanggan utama:** Anak kos & pelajar Kampung Inggris Barat, pekerja mess, serta keluarga sibuk (guru/pekerja/warga) di Singgahan, Pelem, Tegalsari, Tegalarum, Tegowangi (Plemahan), Centong (Langenharjo, Plemahan), dan Pare sekitarnya.
 
 ## Patokan Lokasi & Estimasi Jarak
 - **Akses masuk:** Dari arah Tugu Garuda di Jl. Veteran, belok kiri (barat) tepat di patokan papan LC Office (masuk 350 m) menuju Jl. Langkat No.4.
@@ -39,4 +50,4 @@
 - **Rekomendasi waktu antar terbaik:** Pagi hari maksimal pukul 09.00 WIB agar langsung masuk gelombang pertama, mendapat sinar matahari penuh, dan cepat kering.
 - **Estimasi pengerjaan:** Minimal 1 hari pada cuaca cerah dan antrean normal (umumnya selesai besok sore ±16.00 – malam; bila antrean sepi dan masuk pagi kadang selesai malam di hari yang sama). Saat musim hujan atau antrean penuh, estimasi 2–3 hari.
 - **Pengambilan:** Pelanggan datang langsung mengambil cucian sesuai estimasi waktu (tidak ada notifikasi otomatis; dapat konfirmasi via WA jika ragu). Tidak ada denda batas waktu simpan, namun disarankan diambil segera setelah selesai agar pakaian tetap segar.
-- Untuk kebutuhan khusus, layanan di luar daftar pakaian kiloan, atau kerja sama lembaga kursus/asrama, silakan tanyakan melalui WhatsApp 0852-5918-3242 atau langsung di lokasi.
+- Untuk kebutuhan khusus atau layanan di luar daftar pakaian kiloan, silakan tanyakan melalui WhatsApp [0852-5918-3242](https://wa.me/6285259183242) atau langsung di lokasi.
